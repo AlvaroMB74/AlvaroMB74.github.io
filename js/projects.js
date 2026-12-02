@@ -53,6 +53,17 @@ window.LAB_PROJECTS = {
       visual: "quadratic"
     },
     {
+      id: "simulador-nominas",
+      title: "Simulador de Nóminas y Flujo Financiero",
+      subtitle: "Salario bruto, IRPF, Seguridad Social y neto (3º ESO)",
+      description:
+        "Laboratorio interactivo de Cultura Financiera para entender de forma visual cómo se calcula una nómina en España, el impacto del IRPF y las cotizaciones sociales.",
+      url: "https://alvaromb74.github.io/simulador-nominas/",
+      level: ["3º ESO", "Cultura Financiera"],
+      tags: ["IRPF / SS", "Simulador"],
+      visual: "finance"
+    },
+    {
       id: "geometria-neae",
       title: "Geometría NEAE",
       subtitle: "Actividades manipulativas con los conceptos básicos",

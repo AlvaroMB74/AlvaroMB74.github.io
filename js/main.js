@@ -82,6 +82,18 @@
         </g>
       </svg>
     `,
+    finance: `
+      <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="44" y="34" width="14" height="82" rx="7" fill="#38bdf8" fill-opacity="0.75"/>
+        <path d="M58 50 C128 50, 146 42, 224 42" stroke="#34d399" stroke-opacity="0.7" stroke-width="14" stroke-linecap="round"/>
+        <path d="M58 76 C128 76, 152 82, 224 82" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round"/>
+        <path d="M58 102 C128 102, 152 114, 224 114" stroke="#818cf8" stroke-opacity="0.5" stroke-width="8" stroke-linecap="round"/>
+        <rect x="234" y="30" width="84" height="24" rx="8" fill="#34d399" fill-opacity="0.16" stroke="#34d399" stroke-opacity="0.5"/>
+        <rect x="234" y="70" width="62" height="22" rx="8" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.45"/>
+        <rect x="234" y="104" width="46" height="20" rx="8" fill="#818cf8" fill-opacity="0.14" stroke="#818cf8" stroke-opacity="0.45"/>
+        <text x="276" y="46" font-family="JetBrains Mono, monospace" font-size="11" fill="#a7f3d0" text-anchor="middle">NETO</text>
+      </svg>
+    `,
     quadratic: `
       <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <line x1="36" y1="112" x2="324" y2="112" stroke="#94a3b8" stroke-opacity="0.28" stroke-width="1.2"/>
@@ -146,6 +158,11 @@
   /* =========================================================================
      2. RENDERIZADO DE LAS 3 SECCIONES DESDE LAB_PROJECTS
      ========================================================================= */
+  function getItemLevels(item) {
+    if (!item.level) return [];
+    return Array.isArray(item.level) ? item.level : [item.level];
+  }
+
   function renderDocenciaGrid(activeLevel) {
     const data = window.LAB_PROJECTS;
     const docenciaGrid = document.getElementById("docenciaGrid");
@@ -154,11 +171,11 @@
     const filtered =
       !activeLevel || activeLevel === "Todos"
         ? data.docencia
-        : data.docencia.filter((item) => item.level === activeLevel);
+        : data.docencia.filter((item) => getItemLevels(item).includes(activeLevel));
 
     docenciaGrid.innerHTML = filtered
       .map(
-        (item, idx) => `
+        (item) => `
         <a href="${item.url}" target="_blank" rel="noopener noreferrer"
            class="showcase-card is-visible ${item.featured && (activeLevel === "Todos" || filtered.length === 1) ? "is-featured" : ""}"
            data-spotlight>
@@ -167,7 +184,7 @@
           </div>
           <div class="card-body">
             <div class="card-tags">
-              ${item.level ? `<span class="tag-pill">${item.level}</span>` : ""}
+              ${getItemLevels(item).map((l) => `<span class="tag-pill">${l}</span>`).join("")}
               ${item.tags.map((t) => `<span class="tag-pill">${t}</span>`).join("")}
             </div>
             <h3 class="card-title">${item.title}</h3>
@@ -191,7 +208,7 @@
     const bar = document.getElementById("docenciaFilters");
     if (!data || !bar) return;
 
-    const levels = ["Todos", ...new Set(data.docencia.map((p) => p.level).filter(Boolean))];
+    const levels = ["Todos", ...new Set(data.docencia.flatMap((p) => getItemLevels(p)))];
     bar.innerHTML = levels
       .map(
         (lvl, idx) =>
